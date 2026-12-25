@@ -2,6 +2,12 @@
 
 A small browser-side JavaScript helper library for writing less DOM boilerplate. This fork adds bug fixes and convenience methods while keeping the original global APIs.
 
+## Upstream attribution and license
+
+This project is a modified fork of [bijkarprogramyt/easy-code-liberi](https://github.com/bijkarprogramyt/easy-code-liberi), the original EasyCodeJS project by GitHub user [bijkarprogramyt](https://github.com/bijkarprogramyt). Credit for the original browser helper and its underlying work belongs to its original author(s). This fork preserves the legacy API while adding bug fixes, modern JavaScript and Node.js utilities, TypeScript declarations, DOM helpers, React hooks, packaging, and tests. These changes are made in this fork; they should not be attributed to the upstream author.
+
+The original repository and this modified fork are distributed under the **GNU Affero General Public License version 3 (AGPL-3.0-only)**. See [LICENSE](LICENSE) for the full terms. Existing copyright and license notices must be preserved. Source for this modified version is available in this repository.
+
 ## Getting started
 
 Put `easycode.js` and `sw.js` together and load the library from an HTML page:
