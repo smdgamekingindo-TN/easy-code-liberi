@@ -66,12 +66,12 @@ The fork preserves the existing selector behavior and the historic `setAcsept` s
 
 ## Modern JavaScript, TypeScript, Node.js, and React
 
-The original `easycode.js` global browser script remains available. New code can use **importable, environment-specific modules**. This fork is prepared as an **unpublished release candidate** under the npm name `easy-code-liberi`. Do not install it from npm until a maintainer publishes it. Clone the fork for local development.
+The original `easycode.js` global browser script remains available. New code can use **importable, environment-specific modules**. This fork is published as **`easy-code-liberi@0.1.0`** on npm and **`@smdgamekingindo-tn/easy-code-liberi@0.1.0`** on GitHub Packages. Install from npm with `npm install easy-code-liberi`.
 
 ### JavaScript (ES modules)
 
 ```js
-import { debounce, unique, groupBy, wait } from "./src/index.js";
+import { debounce, unique, groupBy, wait } from "easy-code-liberi";
 const search = debounce(query => console.log(query), 300);
 search("hello");
 console.log(unique([1, 1, 2]));
@@ -81,7 +81,7 @@ await wait(100);
 ### Node.js (CommonJS)
 
 ```js
-const { clamp, safeJsonParse } = require("./src/index.cjs");
+const { clamp, safeJsonParse } = require("easy-code-liberi");
 console.log(clamp(120, 0, 100));
 console.log(safeJsonParse('{"ok":true}'));
 ```
@@ -89,7 +89,7 @@ console.log(safeJsonParse('{"ok":true}'));
 ### TypeScript
 
 ```ts
-import { groupBy, debounce } from "./src/index.js";
+import { groupBy, debounce } from "easy-code-liberi";
 const byRole = groupBy([{ role: "admin" }, { role: "user" }], user => user.role);
 const log = debounce((message: string) => console.log(message), 200);
 ```
@@ -99,7 +99,7 @@ The `src/*.d.ts` files provide type declarations. In TypeScript projects, resolv
 ### Browser DOM (modern module)
 
 ```js
-import { one, all, element, on, ready } from "./src/dom.js";
+import { one, all, element, on, ready } from "easy-code-liberi/dom";
 ready(() => {
   const button = element("button", { text: "Save", parent: document.body });
   const unsubscribe = on(button, "click", () => console.log("Saved"));
@@ -110,7 +110,7 @@ ready(() => {
 
 ```jsx
 import { useState } from "react";
-import { useDebounce, useLocalStorage } from "./src/react.js";
+import { useDebounce, useLocalStorage } from "easy-code-liberi/react";
 function Search() {
   const [query, setQuery] = useState("");
   const delayed = useDebounce(query, 300);
@@ -131,4 +131,4 @@ With Node.js 20+ installed, run `npm test`, `npm run check`, `npm run build`, an
 
 ## npm release preparation
 
-The npm package name is `easy-code-liberi` (availability is **not confirmed**). The package uses `dist/` for generated ESM, CommonJS, and TypeScript declarations; `npm run build` generates it from `src/`. The `prepack` script builds automatically for packing or publishing. The original browser script is exposed separately as `easy-code-liberi/legacy`, and the modern subpaths are `easy-code-liberi/dom` and `easy-code-liberi/react`. See [release checklist](docs/RELEASING.md) and [changelog](CHANGELOG.md). **Nothing has been published to npm.**
+The npm package name is [`easy-code-liberi`](https://www.npmjs.com/package/easy-code-liberi), first published at version `0.1.0`. The package uses `dist/` for generated ESM, CommonJS, and TypeScript declarations; `npm run build` generates it from `src/`. The `prepack` script builds automatically for packing or publishing. The original browser script is exposed separately as `easy-code-liberi/legacy`, and the modern subpaths are `easy-code-liberi/dom` and `easy-code-liberi/react`. See [release checklist](docs/RELEASING.md) and [changelog](CHANGELOG.md). Version `0.1.0` is also available from GitHub Packages under the scoped name `@smdgamekingindo-tn/easy-code-liberi`. GitHub Packages installation requires a registry mapping for that scope and appropriate package access.
