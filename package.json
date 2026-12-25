@@ -1,28 +1,60 @@
 {
-  "name": "@smdgamekingindo/easy-code-liberi",
+  "name": "easy-code-liberi",
   "version": "0.1.0",
-  "private": true,
-  "description": "EasyCodeJS universal helpers, browser DOM utilities, and React hooks",
+  "description": "Small JavaScript utilities for Node.js, TypeScript, browsers and React",
   "license": "AGPL-3.0-only",
   "type": "module",
-  "main": "./src/index.cjs",
-  "module": "./src/index.js",
-  "types": "./src/index.d.ts",
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/smdgamekingindo-TN/easy-code-liberi.git"
+  },
+  "homepage": "https://github.com/smdgamekingindo-TN/easy-code-liberi#readme",
+  "bugs": {
+    "url": "https://github.com/smdgamekingindo-TN/easy-code-liberi/issues"
+  },
+  "keywords": [
+    "javascript",
+    "typescript",
+    "utilities",
+    "react",
+    "dom",
+    "nodejs"
+  ],
+  "files": [
+    "dist/",
+    "easycode.js",
+    "sw.js",
+    "README.md",
+    "LICENSE",
+    "LICENSE.md",
+    "LICENSE.txt"
+  ],
+  "sideEffects": [
+    "./easycode.js"
+  ],
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./src/index.d.ts",
-      "import": "./src/index.js",
-      "require": "./src/index.cjs"
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
     },
     "./dom": {
-      "types": "./src/dom.d.ts",
-      "import": "./src/dom.js"
+      "types": "./dist/dom.d.ts",
+      "import": "./dist/dom.js"
     },
     "./react": {
-      "types": "./src/react.d.ts",
-      "import": "./src/react.js"
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
     },
-    "./legacy": "./easycode.js"
+    "./legacy": "./easycode.js",
+    "./sw.js": "./sw.js",
+    "./package.json": "./package.json"
   },
   "peerDependencies": {
     "react": ">=18"
@@ -33,7 +65,13 @@
     }
   },
   "scripts": {
+    "build": "node scripts/build.mjs",
     "test": "node --test",
-    "check": "node --check src/index.js && node --check src/index.cjs && node --check src/dom.js && node --check src/react.js"
+    "check": "node --check src/index.js && node --check src/dom.js && node --check src/react.js && node --check scripts/build.mjs",
+    "prepack": "npm run build",
+    "pack:check": "npm pack --dry-run --json"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
