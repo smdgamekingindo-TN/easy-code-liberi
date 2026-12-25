@@ -166,6 +166,10 @@ validate("abc", { required: true, minLength: 5 }); // ["Minimum length is 5"]
 
 These are lightweight convenience checks, not full email standards validation, URL security policy, or server-side authorization. **Not yet available in npm v0.1.0.**
 
+### Platform compatibility checks
+
+The repository includes smoke tests for importing the universal modules in a Node.js environment without browser globals (a useful SSR safeguard), package entry-point completeness, and an asynchronous storage adapter shaped like React Native AsyncStorage. These are **not** substitutes for testing inside a real Next.js, Expo, or React Native application. Framework integration tests remain on the roadmap.
+
 ### Validation
 
 With Node.js 20+ installed, run `npm test`, `npm run check`, `npm run build`, and `npm pack --dry-run` from the repository root. These commands check the universal helpers and syntax; they do not replace browser, React integration, or TypeScript compiler testing. The original service-worker-based `fncton` feature is browser-only and does not work in Node.js or during server-side rendering.
