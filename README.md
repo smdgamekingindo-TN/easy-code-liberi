@@ -60,7 +60,7 @@ The fork preserves the existing selector behavior and the historic `setAcsept` s
 
 ## Modern JavaScript, TypeScript, Node.js, and React
 
-The original `easycode.js` global browser script remains available. New code can use **importable, environment-specific modules**. This repository currently marks the package as private; it is **not published to npm**. Clone the fork and import via local paths or install from GitHub after reviewing your toolchain's support.
+The original `easycode.js` global browser script remains available. New code can use **importable, environment-specific modules**. This fork is prepared as an **unpublished release candidate** under the npm name `easy-code-liberi`. Do not install it from npm until a maintainer publishes it. Clone the fork for local development.
 
 ### JavaScript (ES modules)
 
@@ -121,4 +121,8 @@ The React entry requires React 18+ installed in the consuming project. React hoo
 
 ### Validation
 
-With Node.js 20+ installed, run `npm test` and `npm run check` from the repository root. These commands check the universal helpers and syntax; they do not replace browser, React integration, or TypeScript compiler testing. The original service-worker-based `fncton` feature is browser-only and does not work in Node.js or during server-side rendering.
+With Node.js 20+ installed, run `npm test`, `npm run check`, `npm run build`, and `npm pack --dry-run` from the repository root. These commands check the universal helpers and syntax; they do not replace browser, React integration, or TypeScript compiler testing. The original service-worker-based `fncton` feature is browser-only and does not work in Node.js or during server-side rendering.
+
+## npm release preparation
+
+The npm package name is `easy-code-liberi` (availability is **not confirmed**). The package uses `dist/` for generated ESM, CommonJS, and TypeScript declarations; `npm run build` generates it from `src/`. The `prepack` script builds automatically for packing or publishing. The original browser script is exposed separately as `easy-code-liberi/legacy`, and the modern subpaths are `easy-code-liberi/dom` and `easy-code-liberi/react`. See [release checklist](docs/RELEASING.md) and [changelog](CHANGELOG.md). **Nothing has been published to npm.**
