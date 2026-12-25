@@ -57,3 +57,68 @@ The optional `sw.js` service worker transforms the word `fncton` into `function`
 Use `setTextElement`, `textContent`, or `createElement` for untrusted text. `inHTML` and `renderHTML` parse HTML and should only receive trusted/sanitized markup.
 
 The fork preserves the existing selector behavior and the historic `setAcsept` spelling. Changes to service-worker registration and fetch interception should be browser-tested before production use. This project is licensed under AGPL-3.0; see the repository license.
+
+## Modern JavaScript, TypeScript, Node.js, and React
+
+The original `easycode.js` global browser script remains available. New code can use **importable, environment-specific modules**. This repository currently marks the package as private; it is **not published to npm**. Clone the fork and import via local paths or install from GitHub after reviewing your toolchain's support.
+
+### JavaScript (ES modules)
+
+```js
+import { debounce, unique, groupBy, wait } from "./src/index.js";
+const search = debounce(query => console.log(query), 300);
+search("hello");
+console.log(unique([1, 1, 2]));
+await wait(100);
+```
+
+### Node.js (CommonJS)
+
+```js
+const { clamp, safeJsonParse } = require("./src/index.cjs");
+console.log(clamp(120, 0, 100));
+console.log(safeJsonParse('{"ok":true}'));
+```
+
+### TypeScript
+
+```ts
+import { groupBy, debounce } from "./src/index.js";
+const byRole = groupBy([{ role: "admin" }, { role: "user" }], user => user.role);
+const log = debounce((message: string) => console.log(message), 200);
+```
+
+The `src/*.d.ts` files provide type declarations. In TypeScript projects, resolve the package root or matching local module declaration using your existing configuration.
+
+### Browser DOM (modern module)
+
+```js
+import { one, all, element, on, ready } from "./src/dom.js";
+ready(() => {
+  const button = element("button", { text: "Save", parent: document.body });
+  const unsubscribe = on(button, "click", () => console.log("Saved"));
+});
+```
+
+### React
+
+```jsx
+import { useState } from "react";
+import { useDebounce, useLocalStorage } from "./src/react.js";
+function Search() {
+  const [query, setQuery] = useState("");
+  const delayed = useDebounce(query, 300);
+  const [theme, setTheme] = useLocalStorage("theme", "light");
+  return <div>
+    <input value={query} onChange={event => setQuery(event.target.value)} />
+    <p>Search: {delayed}</p>
+    <button onClick={() => setTheme(theme === "light" ? "dark" : "light")}>{theme}</button>
+  </div>;
+}
+```
+
+The React entry requires React 18+ installed in the consuming project. React hooks do not patch `HTMLElement.prototype`. For SSR, storage is read after hydration.
+
+### Validation
+
+With Node.js 20+ installed, run `npm test` and `npm run check` from the repository root. These commands check the universal helpers and syntax; they do not replace browser, React integration, or TypeScript compiler testing. The original service-worker-based `fncton` feature is browser-only and does not work in Node.js or during server-side rendering.
