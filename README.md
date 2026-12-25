@@ -137,6 +137,22 @@ const response = await safeFetch("/api/health");
 
 `safeFetch` rejects non-2xx HTTP responses and supports an external AbortSignal or a timeout. `fetchJson` parses JSON from the response. Neither function retries requests automatically.
 
+### Cross-platform storage (upcoming release; source branch only)
+
+Use the same async API with browser localStorage, React Native AsyncStorage, or an in-memory adapter:
+
+```js
+import { createStorage, memoryStorage } from "easy-code-liberi/storage";
+const storage = createStorage(memoryStorage());
+await storage.set("settings", { theme: "dark" });
+console.log(await storage.get("settings", { theme: "light" }));
+
+// Browser: createStorage(window.localStorage)
+// React Native: createStorage(AsyncStorage) from @react-native-async-storage/async-storage
+```
+
+This entry point is **not yet available in the published v0.1.0**. Storage values are JSON-serialized; do not use it to store secrets or authentication tokens without platform-appropriate secure storage. In-memory data is not persistent.
+
 ### Validation
 
 With Node.js 20+ installed, run `npm test`, `npm run check`, `npm run build`, and `npm pack --dry-run` from the repository root. These commands check the universal helpers and syntax; they do not replace browser, React integration, or TypeScript compiler testing. The original service-worker-based `fncton` feature is browser-only and does not work in Node.js or during server-side rendering.
