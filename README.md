@@ -153,6 +153,19 @@ console.log(await storage.get("settings", { theme: "light" }));
 
 This entry point is **not yet available in the published v0.1.0**. Storage values are JSON-serialized; do not use it to store secrets or authentication tokens without platform-appropriate secure storage. In-memory data is not persistent.
 
+### Input validation helpers (upcoming release; source branch only)
+
+```js
+import { isEmail, isUrl, isEmpty, validate } from "easy-code-liberi/validate";
+
+isEmail("dev@example.com"); // true
+isUrl("https://example.com"); // true
+isEmpty([]); // true
+validate("abc", { required: true, minLength: 5 }); // ["Minimum length is 5"]
+```
+
+These are lightweight convenience checks, not full email standards validation, URL security policy, or server-side authorization. **Not yet available in npm v0.1.0.**
+
 ### Validation
 
 With Node.js 20+ installed, run `npm test`, `npm run check`, `npm run build`, and `npm pack --dry-run` from the repository root. These commands check the universal helpers and syntax; they do not replace browser, React integration, or TypeScript compiler testing. The original service-worker-based `fncton` feature is browser-only and does not work in Node.js or during server-side rendering.
