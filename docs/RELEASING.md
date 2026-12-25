@@ -1,10 +1,10 @@
 # Release checklist (maintainers)
 
-This fork is **not published** by committing these files. Publishing requires explicit maintainer approval and an authenticated npm account.
+Version **0.1.0 is published** to npm as `easy-code-liberi` and GitHub Packages as `@smdgamekingindo-tn/easy-code-liberi`. Future releases require explicit maintainer approval, a new version, and authenticated publishing.
 
 ## Before publishing
 
-1. Confirm the unscoped name `easy-code-liberi` is available on npm and that you are authorized to publish it. Do not assume availability from this repository.
+1. Confirm the intended package names, publishing accounts, and that the next version is not already published. The unscoped npm name `easy-code-liberi` is already in use by this project.
 2. Verify upstream licensing and preserve attribution and the original AGPL-3.0 license file. The upstream repository currently contains AGPL-3.0; confirm no additional third-party notices require retention.
 3. Review changes, update `CHANGELOG.md`, and set a unique semver version in `package.json`.
 4. Install Node.js 20 or newer. Run `npm test`, `npm run check`, `npm run build`, and `npm pack --dry-run`.
@@ -24,3 +24,18 @@ npm publish --access public
 ## After publication
 
 Confirm the package page, install it in a clean project, verify imports, create a matching Git tag and GitHub release, and document upgrade instructions. To publish again, increment the version; npm will not overwrite an existing name/version.
+
+## GitHub Packages (manual publishing)
+
+GitHub Packages uses a scoped name. Authenticate with a classic PAT with `write:packages` and run the following only after release approval and successful checks. Start with a clean working tree:
+
+```bash
+npm login --scope=@smdgamekingindo-tn --auth-type=legacy --registry=https://npm.pkg.github.com
+npm pkg set name='@smdgamekingindo-tn/easy-code-liberi'
+npm pkg set publishConfig.registry='https://npm.pkg.github.com'
+npm publish --registry=https://npm.pkg.github.com
+# Restore the unscoped npm package manifest even if publishing failed:
+git restore package.json
+```
+
+Never commit the temporary scoped manifest or tokens. Check the GitHub package visibility separately. To avoid changing the working tree, future releases should use a dedicated staging directory or release script. A GitHub tag alone does not publish a GitHub Release.
