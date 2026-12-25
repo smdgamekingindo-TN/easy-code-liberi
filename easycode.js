@@ -16,7 +16,7 @@ function $(selector) {
   if (htmlElemet == ".") {
     return document.getElementsByClassName(element);
   }
-  return document.getElementsByTagName(selector)[0];
+  return document.getElementsByTagName(selector)[0] || null;
 }
 
 // html $ class Selector
@@ -58,7 +58,7 @@ function renderHTML(tag) {
 function createInput(createInputValue){
   var createInputBtn = document.createElement("input");
   if (createInputValue !== undefined) {
-    createInputBtn.createInputValue;
+    createInputBtn.value = createInputValue;
   }
   return createInputBtn;
 }
@@ -370,7 +370,9 @@ HTMLElement.prototype.cloneElement = function(htmlElement){
 // open file method (=> new {experimental} <=)
 
 HTMLElement.prototype.openFile = function(openFileValue) {
-  this.type = "files";
+  this.type = "file";
+  if (openFileValue !== undefined) this.accept = openFileValue;
+  return this;
 }
 
 // set text type method (=> new <=)
@@ -383,7 +385,7 @@ HTMLElement.prototype.setType = function(setTypeValue) {
 // set acsept method (=> new <=)
 
 HTMLElement.prototype.setAcsept = function(setAcseptValue) {
-  this.acsept = setAcseptValue;
+  this.accept = setAcseptValue;
   return this;
 }
 
@@ -432,14 +434,59 @@ HTMLElement.prototype.setCenterAlign = HTMLElement.prototype.centerAlign;
 
 HTMLElement.prototype.setFontWeight = HTMLElement.prototype.setTextWeight;
 
-// new function keyword 
-
-// easycode.js में सबसे ऊपर जोड़ दो
-if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("sw.js").then(function(reg) {
-    // अगर पहली बार रजिस्टर हुआ है, तो एक बार पेज रीलोड ताकि सर्विस वर्कर कंट्रोल ले ले
-    if (!navigator.serviceWorker.controller) {
-      window.location.reload();
-    }
-  });
+// Convenience helpers: additive APIs; existing names remain supported.
+function $all(selector) {
+  return document.querySelectorAll(selector);
 }
+
+function $one(selector) {
+  return document.querySelector(selector);
+}
+
+function createElement(tagName, text, parent) {
+  var element = document.createElement(tagName);
+  if (text !== undefined && text !== null) element.textContent = text;
+  if (parent !== undefined && parent !== null) parent.appendChild(element);
+  return element;
+}
+
+HTMLElement.prototype.addClass = function(className) {
+  this.classList.add(className);
+  return this;
+};
+
+HTMLElement.prototype.removeClass = function(className) {
+  this.classList.remove(className);
+  return this;
+};
+
+HTMLElement.prototype.toggleClass = function(className, force) {
+  if (force === undefined) this.classList.toggle(className);
+  else this.classList.toggle(className, force);
+  return this;
+};
+
+HTMLElement.prototype.setAttributeValue = function(name, value) {
+  this.setAttribute(name, value);
+  return this;
+};
+
+HTMLElement.prototype.setPlaceholder = function(value) {
+  this.placeholder = value;
+  return this;
+};
+
+// Keep the historic typo for compatibility, and offer a correctly spelled alias.
+HTMLElement.prototype.setAccept = HTMLElement.prototype.setAcsept;
+
+// Register relative to the library script when possible, not the current page URL.
+// Do not force a reload: the worker will control subsequent navigations.
+(function() {
+  if (typeof navigator === "undefined" || !("serviceWorker" in navigator)) return;
+  var scripts = document.getElementsByTagName("script");
+  var script = document.currentScript || scripts[scripts.length - 1];
+  var workerUrl = script && script.src ? new URL("sw.js", script.src).href : "sw.js";
+  navigator.serviceWorker.register(workerUrl).catch(function(error) {
+    console.warn("EasyCodeJS service worker registration failed:", error);
+  });
+})();
