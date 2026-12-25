@@ -1,0 +1,39 @@
+{
+  "name": "@smdgamekingindo/easy-code-liberi",
+  "version": "0.1.0",
+  "private": true,
+  "description": "EasyCodeJS universal helpers, browser DOM utilities, and React hooks",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "main": "./src/index.cjs",
+  "module": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.js",
+      "require": "./src/index.cjs"
+    },
+    "./dom": {
+      "types": "./src/dom.d.ts",
+      "import": "./src/dom.js"
+    },
+    "./react": {
+      "types": "./src/react.d.ts",
+      "import": "./src/react.js"
+    },
+    "./legacy": "./easycode.js"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  },
+  "scripts": {
+    "test": "node --test",
+    "check": "node --check src/index.js && node --check src/index.cjs && node --check src/dom.js && node --check src/react.js"
+  }
+}
