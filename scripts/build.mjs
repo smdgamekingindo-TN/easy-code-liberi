@@ -4,7 +4,7 @@ import { join } from "node:path";
 const source = "src";
 const target = "dist";
 await mkdir(target, { recursive: true });
-for (const name of ["index.js", "index.d.ts", "dom.js", "dom.d.ts", "react.js", "react.d.ts", "http.js", "http.d.ts", "storage.js", "storage.d.ts"]) {
+for (const name of ["index.js", "index.d.ts", "dom.js", "dom.d.ts", "react.js", "react.d.ts", "http.js", "http.d.ts", "storage.js", "storage.d.ts", "validate.js", "validate.d.ts"]) {
   await copyFile(join(source, name), join(target, name));
 }
 
