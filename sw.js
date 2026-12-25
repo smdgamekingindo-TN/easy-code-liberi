@@ -1,32 +1,46 @@
-// sw.js
-self.addEventListener("install", function(e) {
-  self.skipWaiting();
+// EasyCodeJS optional JavaScript keyword transformation service worker.
+// The custom "fncton" keyword is transformed only for same-origin JavaScript.
+self.addEventListener("install", function(event) {
+  event.waitUntil(self.skipWaiting());
 });
 
-self.addEventListener("activate", function(e) {
-  e.waitUntil(clients.claim());
+self.addEventListener("activate", function(event) {
+  event.waitUntil(self.clients.claim());
 });
 
-// जब भी ब्राउज़र कोई फाइल मांगेगा, यह बीच में पकड़ेगा
 self.addEventListener("fetch", function(event) {
-  var url = event.request.url;
+  var request = event.request;
+  var url = new URL(request.url);
 
-  // अगर रिक्वेस्ट .js फाइल के लिए है (sw.js को छोड़कर)
-  if (url.endsWith(".js") && !url.includes("sw.js")) {
-    event.respondWith(
-      fetch(event.request)
-        .then(function(response) {
-          return response.text();
-        })
-        .then(function(code) {
-          // fncton को बदलकर असली function बना दिया
-          var cleanCode = code.replace(/\bfncton\b/g, "function");
-
-          // ब्राउज़र को बदला हुआ कोड जावास्क्रिप्ट बनाकर रिटर्न कर दिया
-          return new Response(cleanCode, {
-            headers: { "Content-Type": "application/javascript" }
-          });
-        })
-    );
+  // Never intercept third-party scripts, worker source, or non-GET requests.
+  if (request.method !== "GET" ||
+      url.origin !== self.location.origin ||
+      !url.pathname.endsWith(".js") ||
+      url.pathname === new URL(self.location.href).pathname) {
+    return;
   }
+
+  event.respondWith(
+    fetch(request).then(function(response) {
+      // Preserve errors, redirects, opaque responses, and other non-OK results.
+      if (!response.ok || response.type === "opaque" || response.type === "opaqueredirect") {
+        return response;
+      }
+      return response.text().then(function(source) {
+        var transformed = source.replace(/\bfncton\b/g, "function");
+        if (transformed === source) return response;
+        var headers = new Headers(response.headers);
+        // The payload changed; these original response metadata are now invalid.
+        headers.delete("content-length");
+        headers.delete("content-encoding");
+        headers.delete("etag");
+        headers.delete("content-md5");
+        return new Response(transformed, {
+          status: response.status,
+          statusText: response.statusText,
+          headers: headers
+        });
+      });
+    })
+  );
 });
