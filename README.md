@@ -125,6 +125,18 @@ function Search() {
 
 The React entry requires React 18+ installed in the consuming project. React hooks do not patch `HTMLElement.prototype`. For SSR, storage is read after hydration.
 
+### Cross-platform HTTP helpers (upcoming release; source branch only)
+
+The new `easy-code-liberi/http` entry point is being prepared for the next version. It requires a Fetch API implementation (built into modern browsers and Node.js 20+). It is **not available in npm v0.1.0** yet.
+
+```js
+import { fetchJson, safeFetch } from "easy-code-liberi/http";
+const data = await fetchJson("/api/items", { timeout: 5000 });
+const response = await safeFetch("/api/health");
+```
+
+`safeFetch` rejects non-2xx HTTP responses and supports an external AbortSignal or a timeout. `fetchJson` parses JSON from the response. Neither function retries requests automatically.
+
 ### Validation
 
 With Node.js 20+ installed, run `npm test`, `npm run check`, `npm run build`, and `npm pack --dry-run` from the repository root. These commands check the universal helpers and syntax; they do not replace browser, React integration, or TypeScript compiler testing. The original service-worker-based `fncton` feature is browser-only and does not work in Node.js or during server-side rendering.
