@@ -1,8 +1,10 @@
-name: Cross-platform checks
+name: Package compatibility
 on:
   push:
     branches: [main]
   pull_request:
+permissions:
+  contents: read
 jobs:
   node:
     runs-on: ubuntu-latest
@@ -16,6 +18,8 @@ jobs:
           node-version: ${{ matrix.node-version }}
       - run: npm test
       - run: npm run check
+      - run: npm run build
+      - run: npm pack --dry-run
   types:
     runs-on: ubuntu-latest
     steps:
@@ -23,5 +27,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: npm install --no-save typescript@^5
+      - run: npm install --no-save --ignore-scripts typescript@^5 @types/react@^18 react@^18
       - run: npx tsc --noEmit
