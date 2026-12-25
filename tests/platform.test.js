@@ -5,6 +5,7 @@ import { execFileSync } from "node:child_process";
 import { createStorage } from "../src/storage.js";
 
 test("all advertised module entry points have built files and type declarations", async () => {
+  execFileSync(process.execPath, ["scripts/build.mjs"], { cwd: new URL("..", import.meta.url) });
   const pkg = JSON.parse(await readFile(new URL("../package.json", import.meta.url), "utf8"));
   for (const name of ["./dom", "./react", "./http", "./storage", "./validate"]) {
     const entry = pkg.exports[name];
@@ -16,6 +17,7 @@ test("all advertised module entry points have built files and type declarations"
 });
 
 test("server-side import of universal modules requires no window or document", () => {
+  execFileSync(process.execPath, ["scripts/build.mjs"], { cwd: new URL("..", import.meta.url) });
   const code = `
     delete globalThis.window;
     delete globalThis.document;
