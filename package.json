@@ -62,6 +62,10 @@
     "./storage": {
       "types": "./dist/storage.d.ts",
       "import": "./dist/storage.js"
+    },
+    "./validate": {
+      "types": "./dist/validate.d.ts",
+      "import": "./dist/validate.js"
     }
   },
   "peerDependencies": {
@@ -75,7 +79,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test",
-    "check": "node --check src/index.js && node --check src/dom.js && node --check src/react.js && node --check scripts/build.mjs && node --check src/http.js && node --check src/storage.js",
+    "check": "node --check src/index.js && node --check src/dom.js && node --check src/react.js && node --check scripts/build.mjs && node --check src/http.js && node --check src/storage.js && node --check src/validate.js",
     "prepack": "npm run build",
     "pack:check": "npm pack --dry-run --json"
   },
