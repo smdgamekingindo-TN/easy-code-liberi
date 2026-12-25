@@ -5,7 +5,7 @@ This fork is **not published** by committing these files. Publishing requires ex
 ## Before publishing
 
 1. Confirm the unscoped name `easy-code-liberi` is available on npm and that you are authorized to publish it. Do not assume availability from this repository.
-2. Confirm license and attribution with the upstream author; retain the original AGPL-3.0 license file.
+2. Verify upstream licensing and preserve attribution and the original AGPL-3.0 license file. The upstream repository currently contains AGPL-3.0; confirm no additional third-party notices require retention.
 3. Review changes, update `CHANGELOG.md`, and set a unique semver version in `package.json`.
 4. Install Node.js 20 or newer. Run `npm test`, `npm run check`, `npm run build`, and `npm pack --dry-run`.
 5. Inspect the tarball file list and test actual ESM, CommonJS, TypeScript, browser, and React imports in a consuming project. The legacy script and service worker require real browser checks on localhost/HTTPS.
