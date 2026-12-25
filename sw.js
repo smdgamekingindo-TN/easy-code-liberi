@@ -26,7 +26,7 @@ self.addEventListener("fetch", function(event) {
       if (!response.ok || response.type === "opaque" || response.type === "opaqueredirect") {
         return response;
       }
-      return response.text().then(function(source) {
+      return response.clone().text().then(function(source) {
         var transformed = source.replace(/\bfncton\b/g, "function");
         if (transformed === source) return response;
         var headers = new Headers(response.headers);
